@@ -16,7 +16,7 @@
   var MAX_SUMMARY_LINES = 3;
   var MAX_COMMENT_LINES = 3;
   var NEWS_URL = './news.json';
-  var REMOTE_FEED_URL = 'https://ipudding1986-eng.github.io/even-g2-news-dashboard/news.json';
+  var REMOTE_FEED_URL = 'https://ipudding1986-eng.github.io/Even/news.json';
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
   /* FALLBACK_FEED_START */

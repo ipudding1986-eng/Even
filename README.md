@@ -129,7 +129,7 @@ npx @evenrealities/evenhub-cli pack app.json dist -o even-g2-news-dashboard.ehpk
    python3 scripts/validate.py           # 정적 검증
    ```
 3. 커밋·푸시 → GitHub Pages 반영(보통 1분 내). **`.ehpk` 재패키징은 필요 없습니다.**
-   - **Plugin (안경 화면)**: 앱이 번들된 `news.json`으로 즉시 표시한 뒤, Even Hub WebView(Even 모드)에서는 `https://ipudding1986-eng.github.io/even-g2-news-dashboard/news.json` 을 백그라운드로 다시 읽어 최신 호로 바꿉니다. (`app.json` network 권한 화이트리스트에 해당 도메인 등록) — Pages가 아직 활성이 아니면 이 갱신은 조용히 건너뛰고 번들 피드를 씁니다.
+   - **Plugin (안경 화면)**: 앱이 번들된 `news.json`으로 즉시 표시한 뒤, Even Hub WebView(Even 모드)에서는 `https://ipudding1986-eng.github.io/Even/news.json` 을 백그라운드로 다시 읽어 최신 호로 바꿉니다. (`app.json` network 권한 화이트리스트에 해당 도메인 등록) — Pages가 아직 활성이 아니면 이 갱신은 조용히 건너뛰고 번들 피드를 씁니다.
    - **Widget (대시보드)**: Even 앱이 300초(`data.interval`)마다 `widget-data.json`을 GET 합니다. 앱이 실행 중이고 Widget이 Dashboard에 있을 때만 갱신되며, 실패하면 마지막 성공 내용을 유지합니다. — Pages가 활성이 되기 전에는 `widget-data.json` URL이 404이므로 `defaultData`만 보입니다.
    - `time` 필드는 정적 JSON이라 `updated`의 `HH:MM 기준` 값입니다. 실제 현재 시각을 계속 갱신하려면 같은 스키마를 돌려주는 작은 백엔드로 endpoint만 바꾸면 됩니다.
 
@@ -169,7 +169,7 @@ npx @evenrealities/evenhub-cli pack app.json dist -o even-g2-news-dashboard.ehpk
 - **컨텍스트 메뉴의 한글 라벨** 표시 여부(바이트 제한은 통과).
 - **Widget 실제 동작**: 이 환경에는 Even 계정 로그인·실기기가 없어 QR/시뮬레이터/실기기에서의 Widget 미리보기·Dashboard 추가·실제 GET 요청은 확인하지 못했습니다. `widget/manifest.json`·`layout.json`은 공식 스키마와 `validate.py`로만 검증했습니다.
 - **`min_app_version 2.5.0`**: Widget 요구 버전(2.5.0+)에 맞춰 SDK 파생 하한(2.2.10)보다 높게 고정했습니다. CLI 패키징은 통과했지만 포털 업로드 검증은 미확인입니다.
-- **GitHub Pages 기반 원격 갱신**: Pages가 활성화되어 `https://ipudding1986-eng.github.io/even-g2-news-dashboard/news.json` 이 200을 반환해야 동작합니다(아래 배포 상태 참고). Pages가 막히면 번들된 `news.json`만 사용됩니다(앱은 로컬 피드 → 내장 폴백 순이라 정상 동작).
+- **GitHub Pages 기반 원격 갱신**: Pages가 활성화되어 `https://ipudding1986-eng.github.io/Even/news.json` 이 200을 반환해야 동작합니다(아래 배포 상태 참고). Pages가 막히면 번들된 `news.json`만 사용됩니다(앱은 로컬 피드 → 내장 폴백 순이라 정상 동작).
 
 ---
 
@@ -199,8 +199,8 @@ npx @evenrealities/evenhub-cli pack app.json dist -o even-g2-news-dashboard.ehpk
   기존 `ai-office-web`·`ai-office-relay` 저장소는 건드리지 않았습니다.
   (참고: 이전 작업에서도 `gh repo fork`·Pages API가 같은 403으로 막힌 적이 있습니다.)
 - **의도한 저장소 / Pages URL**
-  - 저장소: <https://github.com/ipudding1986-eng/even-g2-news-dashboard> (아직 없음 — 사용자가 생성 필요)
-  - Pages: <https://ipudding1986-eng.github.io/even-g2-news-dashboard/>
+  - 저장소: <https://github.com/ipudding1986-eng/Even> (아직 없음 — 사용자가 생성 필요)
+  - Pages: <https://ipudding1986-eng.github.io/Even/>
   - 피드: `…/news.json` · Widget 응답: `…/widget-data.json`
 - **로컬 준비는 끝나 있음**: `even-g2-news-dashboard/`가 `main` 브랜치 1커밋(20개 파일)으로 git 초기화·커밋되어 있습니다.
 
@@ -210,14 +210,14 @@ npx @evenrealities/evenhub-cli pack app.json dist -o even-g2-news-dashboard.ehpk
    - **명령어(권장, 커밋 그대로 푸시)**:
      ```bash
      cd even-g2-news-dashboard
-     git remote add origin https://github.com/ipudding1986-eng/even-g2-news-dashboard.git
+     git remote add origin https://github.com/ipudding1986-eng/Even.git
      git push -u origin main
      ```
    - **웹 업로드**: `even-g2-news-dashboard.zip` 압축을 풀고 폴더 **안의 내용물**(index.html, app.js, styles.css, even-bridge.js, news.json, widget-data.json, app.json, package.json, README.md, widget, vendor, scripts, .gitignore)을 저장소의 **Add file → Upload files** 로 끌어다 놓고 Commit.
 3. 저장소 → **Settings → Pages** → Source: **Deploy from a branch** → Branch: `main` / `/ (root)` → Save.
 4. 1분 뒤 확인:
-   - <https://ipudding1986-eng.github.io/even-g2-news-dashboard/> (576×288 프리뷰)
-   - <https://ipudding1986-eng.github.io/even-g2-news-dashboard/news.json> 및 `widget-data.json` 이 200 JSON인지
+   - <https://ipudding1986-eng.github.io/Even/> (576×288 프리뷰)
+   - <https://ipudding1986-eng.github.io/Even/news.json> 및 `widget-data.json` 이 200 JSON인지
    - `widget/manifest.json`의 `data.endpoint`·`data.request.url`·`app.json`의 network whitelist가 이 Pages 주소와 일치하도록 이미 맞춰 두었습니다.
 
 **하지 못한 검증**: 실제 Even G2 안경 렌더링, Even Hub 앱 WebView 안에서의 SDK 브리지 동작, QR 스캔·실기기 터치패드 입력, Widget 미리보기/Dashboard 표시, Even Hub 계정 로그인·업로드.
