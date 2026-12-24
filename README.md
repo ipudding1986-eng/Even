@@ -8,7 +8,7 @@ Even Realities **G2** 스마트 안경(576×288 단색 그린 마이크로 LED)�
 | --- | --- | --- |
 | ① 뉴스 피드 | `news.json` | 2026-12-24 아침 브리핑 5건(제목·요약·논평·출처·원문 링크) |
 | ② Plugin (스크롤 리더) | `index.html` `styles.css` `app.js` `even-bridge.js` | 브라우저 576×288 프리뷰 + Even Hub WebView에서 G2 안경 화면 표시 |
-| ③ Widget (대시보드) | `widget/manifest.json` `widget/layout.json` `widget/fixture.json` + `widget-data.json` | 안경을 낄 때 Dashboard에 날짜·시각·최신 헤드라인 1건 표시 |
+| ③ Widget (대시보드) | `widget/manifest.json` `widget/layout.json` `widget/fixture.json` (+ Render `/even-widget`) | 안경을 낄 때 Dashboard에 날짜·실시간 시각·뉴스 1건을 표시하고 1분마다 다음 기사로 자동 회전 |
 
 무빌드(no-build) 정적 구조입니다. `index.html`을 열기만 하면 프리뷰가 돌고, 그대로 GitHub Pages에 올려도 됩니다.
 
@@ -130,8 +130,8 @@ npx @evenrealities/evenhub-cli pack app.json dist -o even-g2-news-dashboard.ehpk
    ```
 3. 커밋·푸시 → GitHub Pages 반영(보통 1분 내). **`.ehpk` 재패키징은 필요 없습니다.**
    - **Plugin (안경 화면)**: 앱이 번들된 `news.json`으로 즉시 표시한 뒤, Even Hub WebView(Even 모드)에서는 `https://ipudding1986-eng.github.io/Even/news.json` 을 백그라운드로 다시 읽어 최신 호로 바꿉니다. (`app.json` network 권한 화이트리스트에 해당 도메인 등록) — Pages가 아직 활성이 아니면 이 갱신은 조용히 건너뛰고 번들 피드를 씁니다.
-   - **Widget (대시보드)**: Even 앱이 300초(`data.interval`)마다 `widget-data.json`을 GET 합니다. 앱이 실행 중이고 Widget이 Dashboard에 있을 때만 갱신되며, 실패하면 마지막 성공 내용을 유지합니다. — Pages가 활성이 되기 전에는 `widget-data.json` URL이 404이므로 `defaultData`만 보입니다.
-   - `time` 필드는 정적 JSON이라 `updated`의 `HH:MM 기준` 값입니다. 실제 현재 시각을 계속 갱신하려면 같은 스키마를 돌려주는 작은 백엔드로 endpoint만 바꾸면 됩니다.
+   - **Widget (대시보드)**: Even 앱이 60초(`data.interval`)마다 Render 중계 서버 `https://ai-office-relay-wp3y.onrender.com/even-widget` 을 GET 합니다. 서버는 GitHub Pages의 `news.json`을 5분 인메모리 캐시했다가 1분마다 다음 기사(`1/5 → 2/5 → 3/5 → 4/5 → 5/5 → 1/5`)를 돌려주고, `time`은 실제 현재 KST 시각(`HH:MM`), `date`는 `news.json`의 날짜·요일입니다. `?offset=N`으로 회전 시작점을 옮겨 테스트할 수 있습니다. 앱이 실행 중이고 Widget이 Dashboard에 있을 때만 갱신되며, 실패하면 마지막 성공 내용을 유지합니다.
+   - 무료 Render 인스턴스는 15분 유휴 후 슬립하므로, 앱을 오래 닫았다가 처음 열 때는 첫 Widget 요청이 15초 타임아웃을 넘겨 실패할 수 있습니다(이때 마지막 성공 내용 유지 → 60초 뒤 재시도로 복구). 앱이 Widget 갱신을 계속 보내는 동안에는 서버가 깨어 있습니다.
 
 ### `news.json` 스키마
 ```json

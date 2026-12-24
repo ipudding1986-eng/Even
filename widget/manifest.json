@@ -1,13 +1,13 @@
 {
   "layout": "layout.json",
   "config": {},
-  "interval": { "seconds": 300 },
+  "interval": { "seconds": 60 },
   "data": {
-    "interval": 300,
-    "endpoint": "https://ipudding1986-eng.github.io/Even/widget-data.json",
+    "interval": 60,
+    "endpoint": "https://ai-office-relay-wp3y.onrender.com/even-widget",
     "request": {
       "method": "GET",
-      "url": "https://ipudding1986-eng.github.io/Even/widget-data.json"
+      "url": "https://ai-office-relay-wp3y.onrender.com/even-widget"
     },
     "responseMap": {
       "date": "$.date",
@@ -22,7 +22,7 @@
     "config": {},
     "response": {
       "date": "12월 24일 (목)",
-      "time": "08:00 기준",
+      "time": "--:--",
       "index": "1/5",
       "headline": "트럼프 칩법 거부권",
       "summary": "미·중 휴전 6개월 연장",
