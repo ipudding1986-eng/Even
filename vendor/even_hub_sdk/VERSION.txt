@@ -1,0 +1,6 @@
+@evenrealities/even_hub_sdk 0.0.16
+- npm tarball: https://registry.npmjs.org/@evenrealities/even_hub_sdk/-/even_hub_sdk-0.0.16.tgz
+- 파일: dist/index.js (ESM) 그대로 vendoring — 무빌드/오프라인 Even Hub WebView용
+- minAppVersion (npm metadata): 2.2.10
+- 라이선스: MIT (LICENSE 파일 참고)
+- 0.0.16의 기능: 컨텍스트 메뉴(0.0.14+), 롱 프레스 이벤트(0.0.14+), textColor 밝기(0.0.14+), Widget(Even App 2.5.0+)

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-24",
+  "weekday": "목",
+  "label": "12월 24일(목) IT·경제 뉴스 5건",
+  "updated": "2026-12-24T08:00:00+09:00",
+  "source_briefing": "briefing-2026-12-24.md",
+  "items": [
+    {
+      "id": 1,
+      "category": "통상·반도체",
+      "title": "트럼프 '칩법 거부권' 시사…美·中 휴전 6개월 연장",
+      "summary": "트럼프, 칩법에 '대규모 무역전쟁' 경고…거부권 시사. 미·중 휴전 6개월 연장, 뉴욕증시 반등(SOX +1.75%). 중국은 희토류 제한 검토.",
+      "comment": "'포켓 거부권'으로 시간 벌기 모양새. 휴전은 안도지만 칩법·희토류는 남은 뇌관.",
+      "source": "연합뉴스·CNBC·뉴스1",
+      "link": "https://www.yna.co.kr/view/AKR20261223171400009",
+      "links": [
+        { "label": "연합뉴스(WSJ 인용)", "url": "https://www.yna.co.kr/view/AKR20261223171400009" },
+        { "label": "뉴스1 종합", "url": "https://www.news1.kr/world/usa-canada/6397309" },
+        { "label": "CNBC(무역휴전 연장)", "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html" }
+      ]
+    },
+    {
+      "id": 2,
+      "category": "거시·물가",
+      "title": "美 11월 PCE 3.8% '3년 최고'…GDP 4.3%",
+      "summary": "근원 PCE 3.4%로 3년 만에 최고. 3분기 GDP 4.3% 확정. 1월 FOMC 금리 인상 확률 85%.",
+      "comment": "'성장은 뜨겁고 물가는 끈적'…신규주택 판매 -11.1% 등 반대 신호도.",
+      "source": "뉴스핌·이데일리·CNBC",
+      "link": "https://www.newspim.com/news/view/20261223001389",
+      "links": [
+        { "label": "뉴스핌(PCE·GDP)", "url": "https://www.newspim.com/news/view/20261223001389" },
+        { "label": "이데일리 종합", "url": "https://www.edaily.co.kr/News/Read?newsId=06369766645681472" },
+        { "label": "CNBC(PCE)", "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html" }
+      ]
+    },
+    {
+      "id": 3,
+      "category": "공공기관",
+      "title": "2차 지방이전 확정…174곳 3.5만 명",
+      "summary": "한은·예보·서금원은 세종, 산은·금감원은 서울. 174곳 3.5만 명 이전, 내년 하반기 착수…한은은 협의.",
+      "comment": "'금융 기능 서울, 정책 세종'…한은 이전은 협의 개시, 건설주 급등.",
+      "source": "정책브리핑·연합뉴스",
+      "link": "https://www.yna.co.kr/view/AKR20261223061451003",
+      "links": [
+        { "label": "정책브리핑", "url": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156795115" },
+        { "label": "연합뉴스 종합", "url": "https://www.yna.co.kr/view/AKR20261223061451003" }
+      ]
+    },
+    {
+      "id": 4,
+      "category": "금융안정",
+      "title": "한은 금융안정보고서…'대체로 안정' 속 균열",
+      "summary": "가계대출 재확대(11월 +5.8조), 외국인 1,722억 달러 순유출. AI 사이버 위협도 새 위험으로.",
+      "comment": "대기업 이자보상 18.3배 vs 중소기업 -0.1배…K자형 양극화.",
+      "source": "한국은행·연합뉴스",
+      "link": "https://www.yna.co.kr/view/AKR20261223047500002",
+      "links": [
+        { "label": "한국은행 보도자료", "url": "https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&nttId=11068125" },
+        { "label": "연합뉴스", "url": "https://www.yna.co.kr/view/AKR20261223047500002" }
+      ]
+    },
+    {
+      "id": 5,
+      "category": "소비심리",
+      "title": "12월 소비자심리 102.0…8개월 만에 최저",
+      "summary": "3개월 연속 하락. 주택가격전망 -12p, 취업전망 80. 기대인플레이션 2.7%.",
+      "comment": "증시·반도체 불안이 경기·고용 전망으로 번져…속도 조절 vs 추가 인상.",
+      "source": "한국은행·연합뉴스",
+      "link": "https://www.yna.co.kr/view/AKR20261223156900002",
+      "links": [
+        { "label": "연합뉴스", "url": "https://www.yna.co.kr/view/AKR20261223156900002" },
+        { "label": "매일경제", "url": "https://www.mk.co.kr/news/economy/12241839" }
+      ]
+    }
+  ]
+}

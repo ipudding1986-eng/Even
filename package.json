@@ -1,0 +1,18 @@
+{
+  "name": "even-g2-news-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Even Realities G2용 아침 IT·경제 뉴스 스크롤 대시보드 — news.json 피드 + Plugin(576×288) + Widget",
+  "scripts": {
+    "preview": "python3 -m http.server 5173 --bind 0.0.0.0",
+    "sync": "python3 scripts/sync_fallback.py && python3 scripts/make_widget_data.py",
+    "validate": "python3 scripts/validate.py",
+    "dist": "python3 scripts/build_dist.py",
+    "pack": "python3 scripts/build_dist.py && evenhub pack app.json dist -o even-g2-news-dashboard.ehpk --sdk-ver 0.0.16",
+    "qr": "evenhub qr --port 5173"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "0.0.16"
+  }
+}

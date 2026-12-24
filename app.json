@@ -1,0 +1,19 @@
+{
+  "package_id": "com.ipudding1986.newsdashboard",
+  "edition": "202601",
+  "name": "G2 뉴스 대시보드",
+  "version": "0.1.0",
+  "min_app_version": "2.5.0",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "매일 아침 갱신되는 GitHub Pages의 news.json 최신 뉴스 피드를 읽어 안경 화면을 최신 내용으로 보여줍니다.",
+      "whitelist": [
+        "https://ipudding1986-eng.github.io"
+      ]
+    }
+  ],
+  "supported_languages": ["ko"]
+}

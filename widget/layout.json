@@ -1,0 +1,113 @@
+{
+  "card": {
+    "containerTotalNum": 5,
+    "textObject": [
+      {
+        "containerID": 1,
+        "containerName": "date",
+        "xPosition": 16,
+        "yPosition": 12,
+        "width": 320,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 2,
+        "containerName": "time",
+        "xPosition": 16,
+        "yPosition": 40,
+        "width": 200,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 3,
+        "containerName": "index",
+        "xPosition": 240,
+        "yPosition": 40,
+        "width": 96,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 4,
+        "containerName": "headline",
+        "xPosition": 16,
+        "yPosition": 80,
+        "width": 320,
+        "height": 84,
+        "content": ""
+      },
+      {
+        "containerID": 5,
+        "containerName": "summary",
+        "xPosition": 16,
+        "yPosition": 170,
+        "width": 320,
+        "height": 84,
+        "content": ""
+      }
+    ],
+    "imageObject": []
+  },
+  "expanded": {
+    "containerTotalNum": 6,
+    "textObject": [
+      {
+        "containerID": 1,
+        "containerName": "date",
+        "xPosition": 24,
+        "yPosition": 8,
+        "width": 528,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 2,
+        "containerName": "time",
+        "xPosition": 24,
+        "yPosition": 36,
+        "width": 300,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 3,
+        "containerName": "index",
+        "xPosition": 480,
+        "yPosition": 36,
+        "width": 72,
+        "height": 28,
+        "content": ""
+      },
+      {
+        "containerID": 4,
+        "containerName": "headline",
+        "xPosition": 24,
+        "yPosition": 68,
+        "width": 528,
+        "height": 56,
+        "content": ""
+      },
+      {
+        "containerID": 5,
+        "containerName": "summary",
+        "xPosition": 24,
+        "yPosition": 126,
+        "width": 528,
+        "height": 84,
+        "content": ""
+      },
+      {
+        "containerID": 6,
+        "containerName": "comment",
+        "xPosition": 24,
+        "yPosition": 214,
+        "width": 528,
+        "height": 56,
+        "content": ""
+      }
+    ],
+    "imageObject": []
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "layout": "layout.json",
+  "config": {},
+  "interval": { "seconds": 300 },
+  "data": {
+    "interval": 300,
+    "endpoint": "https://ipudding1986-eng.github.io/even-g2-news-dashboard/widget-data.json",
+    "request": {
+      "method": "GET",
+      "url": "https://ipudding1986-eng.github.io/even-g2-news-dashboard/widget-data.json"
+    },
+    "responseMap": {
+      "date": "$.date",
+      "time": "$.time",
+      "index": "$.index",
+      "headline": "$.headline",
+      "summary": "$.summary",
+      "comment": "$.comment"
+    }
+  },
+  "defaultData": {
+    "config": {},
+    "response": {
+      "date": "12월 24일 (목)",
+      "time": "08:00 기준",
+      "index": "1/5",
+      "headline": "트럼프 칩법 거부권",
+      "summary": "미·중 휴전 6개월 연장",
+      "comment": "'포켓 거부권' 시간벌기"
+    }
+  },
+  "bindings": {
+    "date": { "from": "data.date" },
+    "time": { "from": "data.time" },
+    "index": { "from": "data.index" },
+    "headline": { "from": "data.headline" },
+    "summary": { "from": "data.summary" },
+    "comment": { "from": "data.comment" }
+  }
+}
