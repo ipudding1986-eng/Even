@@ -1,127 +1,85 @@
 {
-  "date": "2026-12-25",
-  "weekday": "금",
-  "label": "12월 25일(금) IT·경제 뉴스 5건",
-  "updated": "2026-12-25T08:00:00+09:00",
-  "source_briefing": "briefing-2026-12-25.md",
+  "date": "2026-12-26",
+  "weekday": "토",
+  "label": "12월 26일(토) IT·경제 뉴스 5건",
+  "updated": "2026-12-26T08:00:00+09:00",
+  "source_briefing": "briefing-2026-12-26.md",
   "items": [
     {
       "id": 1,
-      "category": "통상·반도체",
-      "title": "트럼프, 칩 수출통제법 서명 방침…中 '단호 대응'",
-      "summary": "트럼프, 거부권 없이 칩법 서명 방침. 中 '단호 대응' 경고, SOX 0.90% 하락.",
-      "comment": "거부권 무력화 우려에 입장 선회…희토류 보복이 남은 뇌관.",
-      "source": "연합뉴스·NBC·이데일리",
-      "link": "https://www.yna.co.kr/view/AKR20261225003651071",
+      "category": "보안·IT",
+      "title": "관세청 세관신고 웹 뚫려…86만 명 정보 유출",
+      "summary": "AI 추정 해킹에 86만 명 유출…이름·생년월일·여권번호 앞 3자리 등 5년치. 네이버클라우드 공공 서비스도 침해.",
+      "comment": "AI 해킹이 공공 대민 포털까지…네이버클라우드도 침해. 연휴 보안 비상.",
+      "source": "관세청·연합뉴스·ZDNet",
+      "link": "https://www.yna.co.kr/view/AKR20261225038052002",
       "links": [
-        {
-          "label": "연합뉴스(1차)",
-          "url": "https://www.yna.co.kr/view/AKR20261225003600071"
-        },
-        {
-          "label": "연합뉴스 종합",
-          "url": "https://www.yna.co.kr/view/AKR20261225003651071"
-        },
-        {
-          "label": "NBC News",
-          "url": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312"
-        },
-        {
-          "label": "이데일리",
-          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01298886645682128"
-        }
+        { "label": "연합뉴스 종합", "url": "https://www.yna.co.kr/view/AKR20261225038052002" },
+        { "label": "연합뉴스 1차", "url": "https://www.yna.co.kr/view/AKR20261225038051002" },
+        { "label": "ZDNet", "url": "https://zdnet.co.kr/view/?no=20261225215652" },
+        { "label": "KBS", "url": "https://news.kbs.co.kr/news/mobile/view/view.do?ncd=8748563" },
+        { "label": "동아일보", "url": "https://www.donga.com/news/Economy/article/all/20261226/135268343/2" },
+        { "label": "전자신문(네이버클라우드)", "url": "https://www.etnews.com/20261226000001" }
       ]
     },
     {
       "id": 2,
-      "category": "반도체·투자",
-      "title": "SK하이닉스, AI·반도체 펀드에 13.4조 출자",
-      "summary": "100억 달러, 내년 분기별 납입. 로봇·자율주행 등 AI 생태계 투자…ADR 2.40% 하락.",
-      "comment": "메모리 호황 현금으로 신수요 확보…설비투자·주주환원은 유지.",
-      "source": "연합뉴스·공시·조선일보",
-      "link": "https://www.yna.co.kr/view/AKR20261224018051003",
+      "category": "통상·반도체",
+      "title": "中 \"단호히 반격\"…칩법 두고 미중 재충돌",
+      "summary": "트럼프 서명 예고 하루 만에 中 상무부·외교부 경고. 서명은 아직, 닛케이 0.61% 하락.",
+      "comment": "관세 휴전과 기술 통제는 별개…희토류·로봇 보복 카드 주시.",
+      "source": "연합뉴스·BBC·한국경제",
+      "link": "https://www.yna.co.kr/view/AKR20261225049352089",
       "links": [
-        {
-          "label": "DART 공시",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800001"
-        },
-        {
-          "label": "연합뉴스",
-          "url": "https://www.yna.co.kr/view/AKR20261224018051003"
-        },
-        {
-          "label": "조선일보",
-          "url": "https://www.chosun.com/economy/tech_it/2026/12/24/7DBFYPYGQZD4TOLL2EJ346HYMM/"
-        }
+        { "label": "연합뉴스 종합2보", "url": "https://www.yna.co.kr/view/AKR20261225049352089" },
+        { "label": "BBC", "url": "https://www.bbc.com/news/articles/c9x22ny8pjpno" },
+        { "label": "한국경제", "url": "https://www.hankyung.com/article/2026122524241" },
+        { "label": "동아일보", "url": "https://www.donga.com/news/Inter/article/all/20261226/135268479/2" },
+        { "label": "닛케이", "url": "https://www.nikkei.com/article/DGXZQOFL255340V21C26A2000000/" }
       ]
     },
     {
       "id": 3,
-      "category": "증시",
-      "title": "뉴욕증시 성탄 이브 상승…'산타 랠리' 첫날",
-      "summary": "다우 0.86%·S&P500 0.71%·나스닥 0.63% 상승, 2주 연속 주간 상승. 반도체는 약세.",
-      "comment": "무역휴전 낙관·기술주 저가 매수…트럼프 칩법 발언에 SOX -0.90%.",
-      "source": "연합뉴스·CNBC",
-      "link": "https://www.yna.co.kr/view/AKR20261225004151072",
+      "category": "경제·고용",
+      "title": "성장 3.8%인데 고용창출은 8년래 최저",
+      "summary": "성장률 1%p당 취업자 3.2만 명. 반도체 취업유발계수 2.4명, 전산업은 8.2명.",
+      "comment": "반도체만 뜨거운 K자형 성장…정부도 고용 확산 '시차' 인정.",
+      "source": "매일경제·노컷뉴스·YTN",
+      "link": "https://www.mk.co.kr/news/economy/12243035",
       "links": [
-        {
-          "label": "연합뉴스",
-          "url": "https://www.yna.co.kr/view/AKR20261225004151072"
-        },
-        {
-          "label": "CNBC",
-          "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
-        },
-        {
-          "label": "이투데이",
-          "url": "https://www.etoday.co.kr/news/view/2665337"
-        }
+        { "label": "매일경제", "url": "https://www.mk.co.kr/news/economy/12243035" },
+        { "label": "노컷뉴스", "url": "https://www.nocutnews.co.kr/news/6627069" },
+        { "label": "YTN", "url": "https://www.ytn.co.kr/_ln/0102_202612260549313868" },
+        { "label": "중앙SUNDAY", "url": "https://www.joongang.co.kr/article/25490874" }
       ]
     },
     {
       "id": 4,
-      "category": "경제·자영업",
-      "title": "개인사업자 대출 연체율 1.16%…첫 1% 돌파",
-      "summary": "2025년 말 기준 통계 이후 최고. 매출 3천만원 미만 2.45%, 29세 이하 1.32%.",
-      "comment": "반도체 호황과 자영업 부실의 K자형 양극화…비은행 2.45%.",
-      "source": "국가데이터처·연합뉴스",
-      "link": "https://www.yna.co.kr/view/AKR20261224060100002",
+      "category": "증시",
+      "title": "코스피 외국인 비중 8개월 만에 최저",
+      "summary": "23일 37.27%, 삼성전자 17년 만에 최저. 외국인 13거래일 연속 팔자에 산타 랠리 실종.",
+      "comment": "반도체 재평가가 본질…28일 배당 매수 마감·29일 배당락 변동성.",
+      "source": "연합뉴스·한국거래소·동아일보",
+      "link": "https://www.yna.co.kr/view/AKR20261225019100008",
       "links": [
-        {
-          "label": "국가데이터처",
-          "url": "https://mods.go.kr/board.es?act=view&bid=11113&list_no=448435&mid=a10301030500"
-        },
-        {
-          "label": "연합뉴스",
-          "url": "https://www.yna.co.kr/view/AKR20261224060100002"
-        },
-        {
-          "label": "이데일리",
-          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03611286645681800"
-        }
+        { "label": "연합뉴스", "url": "https://www.yna.co.kr/view/AKR20261225019100008" },
+        { "label": "동아일보", "url": "https://www.donga.com/news/Economy/article/all/20261225/135268424/2" },
+        { "label": "파이낸셜뉴스(연합)", "url": "https://www.fnnews.com/news/202612260705413974" }
       ]
     },
     {
       "id": 5,
-      "category": "정책·연금",
-      "title": "국민연금, 내년 국내주식 상한 24.8%로 축소",
-      "summary": "기금위, SAA 허용범위 ±4%p 조정…보유 범위 16.8~24.8%. 환헤지 내년 말까지 연장.",
-      "comment": "한시 확대 종료…주가 더 오르면 리밸런싱 매도 여지 커져.",
-      "source": "연합뉴스·머니투데이·뉴스핌",
-      "link": "https://www.yna.co.kr/view/AKR20261224170851530",
+      "category": "에너지·물가",
+      "title": "석유 최고가격 2주 동결…내년 단계적 해제",
+      "summary": "휘발유 1,724원·경유 1,713원 유지. 국제유가 안정에 최고가격제 정상화 검토.",
+      "comment": "정부 관측으론 11월 물가 0.5%p 낮춰…해제 땐 경유·등유가 변수.",
+      "source": "산업통상부·뉴시스·KBS",
+      "link": "https://www.newsis.com/view/NISX20261224_0003923061",
       "links": [
-        {
-          "label": "연합뉴스 종합",
-          "url": "https://www.yna.co.kr/view/AKR20261224170851530"
-        },
-        {
-          "label": "머니투데이",
-          "url": "https://www.mt.co.kr/stock/2026/12/24/2026122421204326991"
-        },
-        {
-          "label": "뉴스핌",
-          "url": "https://newspim.com/news/view/20261224001083"
-        }
+        { "label": "뉴시스", "url": "https://www.newsis.com/view/NISX20261224_0003923061" },
+        { "label": "연합뉴스TV", "url": "https://www.yna.co.kr/view/MYH20261225001900038" },
+        { "label": "뉴스웨이", "url": "https://www.newsway.co.kr/news/view?ud=2026122517463330432" },
+        { "label": "KBS", "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8748109" }
       ]
     }
   ]
