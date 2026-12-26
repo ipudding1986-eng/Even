@@ -5,6 +5,7 @@
   1) 모든 JSON 문법 및 news.json 스키마(5건·필수 필드)
   2) app.js 내장 FALLBACK_FEED == news.json
   3) 안경 텍스트 레이아웃(576×288, 20px/27px, 26컬럼)에 각 뉴스가 10줄 이내로 들어가는지
+     (요약 카드) · 자동 스크롤 리더의 전체 줄 수·예상 소요 시간(참고 메모)
   4) app.json 매니페스트 규칙(package_id, edition, name, version, entrypoint, permissions)
   5) widget/layout.json 치수·컨테이너 수·이름·경계, widget/manifest.json 바인딩 정합성,
      defaultData의 UTF-8 32바이트 예산, fixture.json/widget-data.json 텍스트가
@@ -145,6 +146,24 @@ def check_news():
         if detail_count > MAX_LINES_SCREEN:
             err(f"news.json item {it['id']}: 상세 화면이 {detail_count}줄 (최대 {MAX_LINES_SCREEN})")
         note(f"item {it['id']}: 요약 {main_count}줄 / 상세 {detail_count}줄")
+
+    # 3-b) 자동 스크롤 리더(app.js buildArticleLines)의 전체 줄 수 — 자르지 않음.
+    #      화면 10줄 = 헤더 1 + 본문 8 + 하단 상태 1, 자동 스크롤 2.5초/줄·끝 머묾 3.5초·한 화면 7초.
+    body_lines, scroll_ms, end_hold_ms, short_hold_ms = 8, 2500, 3500, 7000
+    for it in items:
+        t_lines = wrap(it["title"], MAX_COLS)
+        s_lines = wrap(it["summary"], MAX_COLS)
+        c_lines = wrap(it["comment"], MAX_COLS)
+        src_lines = wrap("출처: " + it["source"], MAX_COLS)
+        reader_count = 1 + len(t_lines) + 1 + 1 + len(s_lines) + 1 + 1 + len(c_lines) + 1 + len(truncate_lines(src_lines, 1, MAX_COLS))
+        steps = max(0, reader_count - body_lines)
+        est_ms = (steps * scroll_ms + (end_hold_ms if steps else short_hold_ms))
+        note(
+            f"item {it['id']}: 리더 전체 {reader_count}줄 (제목 {len(t_lines)}·요약 {len(s_lines)}·논평 {len(c_lines)}) "
+            f"→ 자동 스크롤 {steps}번, 다음 기사까지 약 {est_ms / 1000:.1f}초"
+        )
+        if reader_count < 2:
+            err(f"news.json item {it['id']}: 리더 본문 줄이 너무 적습니다 ({reader_count})")
     return feed
 
 

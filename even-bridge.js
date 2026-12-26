@@ -13,12 +13,12 @@
  *   bridge.onEvenHubEvent(), bridge.shutDownPageContainer(1)
  *
  * 안경 입력 매핑 (text-heavy 공식 템플릿 관례를 따름):
- *   - 스와이프 업 / 스크롤 상단 경계(SCROLL_TOP_EVENT, textEvent)  → 이전 뉴스
- *   - 스와이프 다운 / 스크롤 하단 경계(SCROLL_BOTTOM_EVENT, textEvent) → 다음 뉴스
- *   - 탭(CLICK_EVENT, sysEvent; 값 0은 생략될 수 있어 envelope 존재를 먼저 확인) → 상세/요약 전환
+ *   - 스와이프 업 / 스크롤 상단 경계(SCROLL_TOP_EVENT, textEvent)  → onPrev (이전 줄, 맨 위면 이전 뉴스)
+ *   - 스와이프 다운 / 스크롤 하단 경계(SCROLL_BOTTOM_EVENT, textEvent) → onNext (다음 줄, 맨 끝이면 다음 뉴스)
+ *   - 탭(CLICK_EVENT, sysEvent; 값 0은 생략될 수 있어 envelope 존재를 먼저 확인) → 리더 ↔ 요약 카드 전환
  *   - 더블 탭(DOUBLE_CLICK_EVENT) → 종료 확인 다이얼로그(shutDownPageContainer(1))
- *   - 롱 프레스 릴리스(LONG_PRESS_RELEASE_EVENT, SDK 0.0.14+) → 자동 넘김 토글
- *   - 컨텍스트 메뉴(탭 후 롱 프레스): 다음 뉴스 / 이전 뉴스 / 상세 전환 / 자동 넘김 / 종료
+ *   - 롱 프레스 릴리스(LONG_PRESS_RELEASE_EVENT, SDK 0.0.14+) → 자동 스크롤 ON/OFF 토글
+ *   - 컨텍스트 메뉴(탭 후 롱 프레스): 다음 뉴스 / 이전 뉴스 / 리더·요약 / 자동 스크롤 / 종료
  */
 (function (global) {
   'use strict';
@@ -30,8 +30,8 @@
   var MENU_ITEMS = [
     { itemID: 1, itemName: '다음 뉴스' },  // 13 bytes
     { itemID: 2, itemName: '이전 뉴스' },  // 13 bytes
-    { itemID: 3, itemName: '상세 전환' },  // 13 bytes
-    { itemID: 4, itemName: '자동 넘김' },  // 13 bytes
+    { itemID: 3, itemName: '리더/요약' },  // 15 bytes
+    { itemID: 4, itemName: '자동 스크롤' }, // 16 bytes
     { itemID: 5, itemName: '종료' }        // 6 bytes
   ];
 

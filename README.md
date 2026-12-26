@@ -1,13 +1,13 @@
-# 👓 Even G2 뉴스 대시보드 (MVP)
+# 👓 Even G2 뉴스 대시보드
 
-Even Realities **G2** 스마트 안경(576×288 단색 그린 마이크로 LED)에서 매일 아침 8시 IT·경제 브리핑 5건을 **한 건씩 넘기며** 읽는 뉴스 대시보드입니다.
+Even Realities **G2** 스마트 안경(576×288 단색 그린 마이크로 LED)에서 매일 아침 8시 IT·경제 브리핑 5건을 **한 줄씩 자동으로 스크롤하며 끝까지 읽고 다음 기사로 자동 넘어가는** 뉴스 대시보드입니다. (Plugin `v0.2.0`부터 **자동 스크롤 리더** 기본 ON)
 
 구성은 세 가지입니다.
 
 | 구성 | 파일 | 하는 일 |
 | --- | --- | --- |
-| ① 뉴스 피드 | `news.json` | 2026-12-24 아침 브리핑 5건(제목·요약·논평·출처·원문 링크) |
-| ② Plugin (스크롤 리더) | `index.html` `styles.css` `app.js` `even-bridge.js` | 브라우저 576×288 프리뷰 + Even Hub WebView에서 G2 안경 화면 표시 |
+| ① 뉴스 피드 | `news.json` | 매일 아침 갱신되는 뉴스 5건(현재 2026-12-27 아침 브리핑: 제목·요약·논평·출처·원문 링크) |
+| ② Plugin (자동 스크롤 리더) | `index.html` `styles.css` `app.js` `even-bridge.js` | 브라우저 576×288 프리뷰 + Even Hub WebView에서 G2 안경 화면 표시 |
 | ③ Widget (대시보드) | `widget/manifest.json` `widget/layout.json` `widget/fixture.json` (+ Render `/even-widget`) | 안경을 낄 때 Dashboard에 날짜·실시간 시각·뉴스 1건을 표시하고 1분마다 다음 기사로 자동 회전 |
 
 무빌드(no-build) 정적 구조입니다. `index.html`을 열기만 하면 프리뷰가 돌고, 그대로 GitHub Pages에 올려도 됩니다.
@@ -20,7 +20,7 @@ Even Realities **G2** 스마트 안경(576×288 단색 그린 마이크로 LED)�
 even-g2-news-dashboard/
 ├── index.html              # 프리뷰 + Even Hub Plugin 진입점 (app.json entrypoint)
 ├── styles.css              # 576×288 모노 그린 안경 화면 스타일
-├── app.js                  # 상태·레이아웃(줄바꿈/말줄임)·입력·자동 넘김·피드 로드
+├── app.js                  # 상태·레이아웃(줄바꿈)·전체 리더 줄 구성·자동 스크롤·입력·피드 로드
 ├── even-bridge.js          # Even Hub SDK(@evenrealities/even_hub_sdk 0.0.16) 어댑터
 ├── news.json               # 오늘의 뉴스 5건 (피드 스키마)
 ├── widget-data.json        # Widget 엔드포인트 응답 (GitHub Pages 정적 JSON)
@@ -57,20 +57,31 @@ python3 -m http.server 5173
 - 안경 캔버스는 정확히 **576×288 px**, 배경 검정 + 초록빛 4bit 그레이스케일 톤, 줄높이 27px(안경 폰트 메트릭)로 표시합니다.
 - 창이 좁으면(휴대폰 등) 캔버스가 자동으로 비율 축소됩니다.
 
+### 자동 스크롤 리더 (v0.2.0, 기본 ON)
+
+- 각 기사의 **전체 내용**을 안경 폭(26컬럼) 기준 줄 배열로 만듭니다: `[카테고리]` → 제목 전체 → `■ 핵심 요약`(전체) → `■ 논평`(전체) → `출처`. 자르지 않습니다.
+- 화면 10줄 = **헤더 1줄 + 본문 8줄 + 하단 상태 1줄**. 본문 창이 리더의 스크롤 영역입니다.
+  - 헤더: `MM/DD(요일) HH:MM  n/5  ▶자동` (자동 OFF면 `■수동`, 요약 카드면 `요약`)
+  - 하단: `▴▾ 3-10/14 · 탭:요약 · 롱:자동` (`▴` 위에 더 있음 · `▾` 아래에 더 있음 · 지금 보이는 줄 범위/전체 줄 수)
+- **자동 스크롤**: 2.5초마다 1줄씩 아래로 내려갑니다. 마지막 줄이 화면에 들어온 뒤 **3.5초 머물렀다가 다음 기사의 맨 위(0번 줄)**로 넘어갑니다. 마지막 기사(5/5) 뒤에는 1번 기사로 순환합니다.
+- 아주 짧은 기사(빈 줄을 빼면 한 화면 8줄 안에 다 들어가는 기사)는 **7초** 읽기 시간 뒤 다음 기사로 넘어갑니다.
+- 현재 12/27 피드 5건 기준: 전체 12~13줄 → 자동 스크롤 4~5번, 기사당 약 13.5~16초.
+- **요약 카드**(탭/`Enter`): 카테고리·제목·핵심 요약(3줄까지)·출처·원문을 한 화면에 고정 표시. 카드에 있는 동안에는 자동 스크롤이 일시정지되고, 다시 탭하면 리더로 돌아와 자동 스크롤을 이어 갑니다.
+- 수동으로 한 줄 스크롤하면 그 뒤 2.5초 쉬었다가 다시 자동 스크롤합니다.
+
 ### 조작
 
 | 동작 | 브라우저 프리뷰 | Even G2 (Plugin) |
 | --- | --- | --- |
-| 다음 뉴스 | `→` `↓` `Space` · 마우스 휠 아래 · **다음** 버튼 · 목록 클릭 | 스와이프 다운(SCROLL_BOTTOM) · 컨텍스트 메뉴 **다음 뉴스** |
-| 이전 뉴스 | `←` `↑` · 마우스 휠 위 · **이전** 버튼 | 스와이프 업(SCROLL_TOP) · 컨텍스트 메뉴 **이전 뉴스** |
-| 상세/요약 전환 | `Enter` · **상세 보기/요약 보기** 버튼 | **탭** · 컨텍스트 메뉴 **상세 전환** |
-| 자동 넘김 토글 (10초) | `A` · **자동 넘김** 버튼 (기본 OFF) | **롱 프레스 릴리스** · 컨텍스트 메뉴 **자동 넘김** |
-| 종료 | — | **더블 탭** · 컨텍스트 메뉴 **종료** (시스템 확인 다이얼로그) |
-| 원문 열기 | **원문 열기 ↗** 버튼 | (안경에서는 `원문:` 줄에 도메인·경로 표시) |
+| 한 줄 수동 스크롤 | `↑` `↓` · 마우스 휠 · 프리뷰 스와이프 | 스와이프 업/다운(`SCROLL_TOP`/`SCROLL_BOTTOM`) |
+| 이전/다음 기사로 바로 | `←` `→` `PageUp` `PageDown` `Space` · **이전/다음** 버튼 · 목록 클릭 | 한 줄 스크롤이 맨 위/맨 끝에 닿았을 때 · 컨텍스트 메뉴 **이전/다음 뉴스** |
+| 리더 ↔ 요약 카드 | `Enter` · **요약 보기/리더 보기** 버튼 · 프리뷰 탭 | **탭** · 컨텍스트 메뉴 **리더/요약** |
+| 자동 스크롤 ON/OFF | `A` · **자동 ON/OFF** 버튼 · 프리뷰 0.6초 롱 프레스 | **롱 프레스 릴리스** · 컨텍스트 메뉴 **자동 스크롤** |
+| 종료 | 프리뷰 더블 클릭 → 확인 | **더블 탭** · 컨텍스트 메뉴 **종료** (시스템 확인 다이얼로그) |
+| 원문 열기 | **원문 열기 ↗** 버튼 | (요약 카드의 `원문:` 줄에 도메인·경로 표시) |
 
-- 헤더 줄: `MM/DD(요일) HH:MM   n/5` (자동 넘김 ON이면 `▶자동`).
-- 요약 화면: `[카테고리]` → 제목 → 핵심 요약 (최대 10줄).
-- 상세 화면: `[카테고리]` → 제목 1줄 → `논평` → 출처 → 원문 → 힌트.
+- 요약 카드: `[카테고리]` → 제목(2줄까지) → 핵심 요약(3줄까지) → 출처 → 원문 → `탭:전체 리더 · 롱:자동`.
+- 리더 본문은 8줄씩 보이며, 맨 위에서 `↑`/스와이프 업을 한 번 더 하면 이전 기사, 맨 끝에서 `↓`/스와이프 다운을 한 번 더 하면 다음 기사로 넘어갑니다.
 
 ---
 
@@ -110,10 +121,10 @@ python3 -m http.server 5173
 ### `.ehpk` 패키지 만들기 (선택)
 ```bash
 python3 scripts/build_dist.py
-npx @evenrealities/evenhub-cli pack app.json dist -o even-g2-news-dashboard.ehpk --sdk-ver 0.0.16
-# → "Keeping min_app_version 2.5.0 from app.json (stricter than SDK 0.0.16's floor 2.2.10). Stamped ... (71837 bytes)"
+evenhub pack app.json dist -o even-g2-news-dashboard-v0.2.0.ehpk --sdk-ver 0.0.16
+# → "Keeping min_app_version 2.5.0 from app.json (stricter than SDK 0.0.16's floor 2.2.10). Stamped ..."
 ```
-이 저장소 제작 시 CLI **0.3.2**로 위 명령을 실제 실행해 패키징 성공까지 확인했습니다(빌드된 `.ehpk`는 이 저장소 밖 `/workspace/even-g2-news-dashboard.ehpk`, 71,837 bytes). Even Hub 계정 로그인·업로드(`evenhub create` / `evenhub upload`)는 이 작업에서 하지 않았습니다.
+이 저장소 제작 시 CLI **0.3.2**(`@evenrealities/evenhub-cli`)로 패키징 성공까지 확인했습니다(v0.2.0 자동 스크롤 리더 빌드는 `/workspace/even-g2-news-dashboard-v0.2.0.ehpk`). Even Hub 계정 로그인·업로드(`evenhub create` / `evenhub upload`)는 이 작업에서 하지 않았습니다.
 
 ---
 
@@ -164,8 +175,9 @@ npx @evenrealities/evenhub-cli pack app.json dist -o even-g2-news-dashboard.ehpk
 
 ### ⚠️ 추정이거나 실제 기기·계정에서만 확인할 수 있는 것
 - **한국어 글리프 실제 렌더링/줄바꿈**: 프리뷰는 26컬럼(한글 1컬럼=20px 추정)으로 줄을 나눴습니다. G2 펌웨어 폰트(Pretext 메트릭)와 미세하게 다를 수 있어, 실기기에서 9줄 화면이 10줄로 넘치지 않는지 확인이 필요합니다.
-- **짧은(스크롤 없는) 텍스트에서 스와이프 경계 이벤트**: 내용이 화면에 다 들어가도 `SCROLL_TOP/BOTTOM_EVENT`가 스와이프마다 오는지는 실기기에서 확인해야 합니다. 오지 않으면 컨텍스트 메뉴(탭 후 롱 프레스)의 다음/이전/상세가 우회 경로입니다.
+- **짧은(스크롤 없는) 텍스트에서 스와이프 경계 이벤트**: 앱은 항상 정확히 10줄을 보내지만 본문이 8줄보다 짧은 요약 카드(8~10줄)·한 화면 기사에서는 `SCROLL_TOP/BOTTOM_EVENT`가 스와이프마다 오는지 실기기에서 확인해야 합니다. 오지 않으면 컨텍스트 메뉴(탭 후 롱 프레스)의 다음/이전/리더·요약이 우회 경로입니다.
 - **롱 프레스 릴리스**: OS가 "탭 후 롱 프레스"를 자체 컨텍스트 메뉴로 가져가므로, 단독 롱 프레스가 앱까지 오는지는 기기에서 확인이 필요합니다(공식 문서도 "enhancement"로 취급).
+- **자동 스크롤 체감 속도**: 2.5초/줄·끝 머묾 3.5초·한 화면 기사 7초는 프리뷰에서 검증한 값이고, 실제 안경에서 읽는 속도에 맞춰 `app.js` 상단 상수(`SCROLL_INTERVAL_MS`·`END_HOLD_MS`·`SHORT_HOLD_MS`)만 바꿔 조정할 수 있습니다.
 - **컨텍스트 메뉴의 한글 라벨** 표시 여부(바이트 제한은 통과).
 - **Widget 실제 동작**: 이 환경에는 Even 계정 로그인·실기기가 없어 QR/시뮬레이터/실기기에서의 Widget 미리보기·Dashboard 추가·실제 GET 요청은 확인하지 못했습니다. `widget/manifest.json`·`layout.json`은 공식 스키마와 `validate.py`로만 검증했습니다.
 - **`min_app_version 2.5.0`**: Widget 요구 버전(2.5.0+)에 맞춰 SDK 파생 하한(2.2.10)보다 높게 고정했습니다. CLI 패키징은 통과했지만 포털 업로드 검증은 미확인입니다.
@@ -178,15 +190,16 @@ npx @evenrealities/evenhub-cli pack app.json dist -o even-g2-news-dashboard.ehpk
 | 검증 | 방법 | 결과 |
 | --- | --- | --- |
 | JSON 문법 | `python3 -m json.tool` / `scripts/validate.py` | 모든 JSON 통과 |
-| 뉴스 5건 줄 수 | 576×288·26컬럼 시뮬레이션 | 요약 8–9줄 / 상세 9줄 (≤10) |
+| 뉴스 5건 줄 수 | 576×288·26컬럼 시뮬레이션 | 요약 카드 8–9줄 / 리더 전체 12–13줄(본문 8줄 창을 4–5번 스크롤, 기사당 약 13.5–16초) |
 | 폴백 동기화 | `app.js` FALLBACK_FEED == `news.json` | 일치 |
 | Widget 바이트·치수 | defaultData 각 ≤32 UTF-8 바이트, fixture/widget-data가 Card·Expanded에 들어감 | 통과 |
 | JS 문법 | `node --check app.js even-bridge.js vendor/.../index.js` (Node 22.13.1) | 통과 |
 | SDK 페이지 검증 | vendored SDK `validateEvenHubPageContainer()` | `{"valid":true}` |
 | 정적 서버 | `python3 -m http.server` + curl 11개 경로 | 모두 200 |
-| 브라우저 동작(헤드리스) | jsdom 24로 index.html 로드: 초기 렌더, →/↑/Space/←, Enter 상세, 버튼, 휠(디바운스), 자동 넘김 10초, 목록, 순환 | 전부 통과 |
-| file:// 폴백 | jsdom `fromFile` | 내장 데이터로 5건 표시, 오류 없음 |
-| 패키징 | `evenhub pack app.json dist -o … --sdk-ver 0.0.16` (CLI 0.3.2) | 성공(71,837 bytes) |
+| 브라우저 동작(헤드리스) | jsdom 24로 index.html 로드: 초기 렌더, 키보드·휠·버튼·목록, 휠 디바운스 | 전부 통과 |
+| 자동 스크롤 리더 v0.2.0 | jsdom 24 + 가짜 시계(250ms 틱): 2.5초/줄 스크롤, 끝 3.5초 머묾 뒤 다음 기사, 5건 순환, 한 화면 기사 7초, 요약 카드 일시정지, 수동 스크롤·경계 이동, A/롱 프레스 토글, EvenBridge(onNext/onPrev/onTap/onAuto/onExit) 콜백 | 77개 검사 전부 통과 |
+| file:// 폴백 | jsdom(가짜 `fetch` 없음) | 내장 데이터로 5건 표시, `FALLBACK_FEED == news.json` |
+| 패키징 v0.2.0 | `evenhub pack app.json dist -o /workspace/even-g2-news-dashboard-v0.2.0.ehpk --sdk-ver 0.0.16` (CLI 0.3.2) | 성공 — 74,372 bytes, `package_id com.ipudding1986.newsdashboard`, `version 0.2.0`, `min_app_version 2.5.0`, `ok: true`, 경고 0 |
 
 **하지 못한 검증**: 실제 Even G2 안경 렌더링, Even Hub 앱 WebView 안에서의 SDK 브리지 동작, QR 스캔·실기기 터치패드 입력, Widget 미리보기/Dashboard 표시, Even Hub 계정 로그인·업로드.
 

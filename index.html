@@ -32,14 +32,15 @@
         <div class="lens-meta" aria-hidden="true">
           <span class="meta-chip"><span class="meta-k">시각</span><span id="clock-big">--:--</span></span>
           <span class="meta-chip"><span class="meta-k">뉴스</span><span id="counter-big">-/-</span></span>
-          <span class="meta-chip"><span class="meta-k">자동 넘김</span><span id="auto-indicator">OFF</span></span>
+          <span class="meta-chip"><span class="meta-k">스크롤</span><span id="scroll-indicator">-</span></span>
+          <span class="meta-chip"><span class="meta-k">자동 스크롤</span><span id="auto-indicator">ON</span></span>
         </div>
 
         <div class="controls" role="group" aria-label="화면 조작">
           <button type="button" class="btn" id="btn-prev">◀ 이전 <kbd>←</kbd></button>
           <button type="button" class="btn" id="btn-next">다음 ▶ <kbd>→</kbd></button>
-          <button type="button" class="btn" id="btn-detail">상세 보기 <kbd>Enter</kbd></button>
-          <button type="button" class="btn" id="btn-auto" aria-pressed="false">자동 넘김 OFF <kbd>A</kbd></button>
+          <button type="button" class="btn" id="btn-detail" aria-pressed="false">요약 보기 <kbd>Enter</kbd></button>
+          <button type="button" class="btn is-on" id="btn-auto" aria-pressed="true">자동 ON <kbd>A</kbd></button>
           <a class="btn btn-link" id="link-open" href="#" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a>
         </div>
       </section>
@@ -50,9 +51,12 @@
       </section>
 
       <p class="hints">
-        키보드 <kbd>↑</kbd>/<kbd>←</kbd> 이전 · <kbd>↓</kbd>/<kbd>→</kbd>/<kbd>Space</kbd> 다음 ·
-        <kbd>Enter</kbd> 상세/요약 전환 · <kbd>A</kbd> 자동 넘김(10초). 마우스 휠로도 넘길 수 있습니다.
-        Even G2에서는 <b>스와이프</b>로 다음/이전, <b>탭</b>으로 상세 전환, <b>더블 탭</b>으로 종료합니다.
+        키보드 <kbd>↑</kbd>/<kbd>↓</kbd> 한 줄씩 수동 스크롤(맨 위/맨 끝에서 이전·다음 기사) ·
+        <kbd>←</kbd>/<kbd>→</kbd>/<kbd>PageUp</kbd>/<kbd>PageDown</kbd>/<kbd>Space</kbd> 이전·다음 기사 ·
+        <kbd>Enter</kbd> 리더 ↔ 요약 카드 전환 · <kbd>A</kbd> 자동 스크롤 ON/OFF. 마우스 휠로도 한 줄씩 스크롤합니다.
+        Even G2에서는 <b>스와이프 위/아래</b>로 한 줄씩 스크롤(경계를 넘으면 이전/다음 기사), <b>탭</b>으로 요약 카드 전환,
+        <b>롱 프레스</b>로 자동 스크롤 ON/OFF, <b>더블 탭</b>으로 종료합니다. 자동 스크롤은 기본 켜짐이며
+        2.5초마다 한 줄, 마지막 줄이 보이면 3.5초 뒤 다음 기사로 넘어갑니다.
       </p>
     </main>
 
