@@ -1,77 +1,87 @@
 {
-  "date": "2026-12-27",
-  "weekday": "일",
-  "label": "12월 27일(일) IT·경제 뉴스 5건",
-  "updated": "2026-12-27T08:00:00+09:00",
-  "source_briefing": "briefing-2026-12-27.md",
+  "date": "2026-12-28",
+  "weekday": "월",
+  "label": "12월 28일(월) IT·경제 뉴스 5건",
+  "updated": "2026-12-28T08:00:00+09:00",
+  "source_briefing": "briefing-2026-12-28.md",
   "items": [
     {
       "id": 1,
-      "category": "반도체",
-      "title": "내년 HBM '엔비디아 비중' 43%로…삼성, HBM4E 승부",
-      "summary": "옴디아 \"엔비디아 HBM 비중 내년 43%\", 삼성 HBM4E 양산 공세. 트렌드포스 \"삼성 매출 1위 탈환\".",
-      "comment": "엔비디아 의존 줄고 AMD·ASIC 확대…HBM4E 주도권 싸움.",
-      "source": "연합뉴스·옴디아·트렌드포스",
-      "link": "https://www.yna.co.kr/view/AKR20261226042700003",
+      "category": "금융·통화정책",
+      "title": "한은, '추가 인상' 뺀 2027 운영방향…물가·금융안정 종합 고려",
+      "summary": "2027년 통화신용정책 운영방향 공개. 물가 2.4%·성장 4.1% 전망. '인상·긴축' 표현 없이 원론만 담아.",
+      "comment": "11월 점도표 21점 중 15점이 인상 쪽…문구는 중립, 긴축 기조는 유지. 1/14 금통위 주목.",
+      "source": "연합뉴스·한국은행·헤럴드경제",
+      "link": "https://www.yna.co.kr/view/AKR20261226048700002",
       "links": [
-        { "label": "연합뉴스", "url": "https://www.yna.co.kr/view/AKR20261226042700003" }
+        { "label": "연합뉴스", "url": "https://www.yna.co.kr/view/AKR20261226048700002" },
+        { "label": "헤럴드경제", "url": "https://biz.heraldcorp.com/article/10980185?sec=034" },
+        { "label": "이데일리", "url": "https://www.edaily.co.kr/News/Read?newsId=01466166645682784" },
+        { "label": "한국은행 보도자료", "url": "https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&nttId=11068190" },
+        { "label": "머니투데이", "url": "https://www.mt.co.kr/economy/2026/12/27/2026122710252050014" }
       ]
     },
     {
       "id": 2,
-      "category": "반도체·실적",
-      "title": "삼성·SK하이닉스 4분기 영업익 231조…하루 2.5조",
-      "summary": "하루 평균 2.5조 원. 삼성 128조·하이닉스 103.5조로 전년 대비 400~500%대 증가 전망. 다만 일부 증권사는 하향.",
-      "comment": "메모리 가격 급등이 견인…컨센서스 하향·환율·스마트폰 부진은 변수.",
-      "source": "뉴스1·와이즈리포트",
-      "link": "https://www.fnnews.com/news/202612270731133263",
+      "category": "글로벌·반도체",
+      "title": "트럼프 \"대중 칩통제법 서명 않겠다\"…발효는 허용",
+      "summary": "수출통제현대화법 서명 거부, 거부권도 안 써 1월 1일 자동 성립 전망. 24일 서명 방침서 사흘 만에 번복.",
+      "comment": "중국 반발 피하려 법은 발효…오늘 국내 반도체주 첫 반응. 중국 보복은 아직 미발표.",
+      "source": "연합뉴스·AP·CNBC",
+      "link": "https://www.yna.co.kr/view/AKR20261228008751071",
       "links": [
-        { "label": "뉴스1(파이낸셜뉴스 전재)", "url": "https://www.fnnews.com/news/202612270731133263" },
-        { "label": "스포탈코리아(뉴스1 전재)", "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553816282" }
+        { "label": "연합뉴스 종합", "url": "https://www.yna.co.kr/view/AKR20261228008751071" },
+        { "label": "연합뉴스 속보", "url": "https://www.yna.co.kr/view/AKR20261228008200071" },
+        { "label": "AP", "url": "https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d" },
+        { "label": "CNN", "url": "https://edition.cnn.com/2026/12/27/politics/trump-ai-chip-smuggling-bill-sign" },
+        { "label": "NBC", "url": "https://www.nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cons-rcna616142" },
+        { "label": "CNBC", "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html" }
       ]
     },
     {
       "id": 3,
-      "category": "금융·가계부채",
-      "title": "자영업자 빚 1,100조 육박…0.25%p 오르면 이자 1.9조",
-      "summary": "3분기 말 1,097조. 다중채무 58.6%, 저소득 연체율 2.15%로 10년 9개월 만에 최고. 0.25%p에 이자 1.9조.",
-      "comment": "한미 금리 추가 인상 전망…취약 차주 이자 부담이 정책 변수.",
-      "source": "연합뉴스·한국은행",
-      "link": "https://www.yna.co.kr/view/AKR20261226047400002",
+      "category": "반도체",
+      "title": "SK하이닉스 HBM4E 8단 조기 양산…삼성은 12단 검증 완료",
+      "summary": "27일 발표. 32GB 8단, 핀당 16Gbps·전력효율 20%↑. 고객사 8단 수요로 양산을 앞당겨.",
+      "comment": "삼성은 12단 품질검증 완료·양산 준비…'세계 최초' 논쟁. 내년 점유율 역전 전망 속 수율·물량이 관건.",
+      "source": "뉴스1·동아일보·서울경제",
+      "link": "https://www.news1.kr/industry/general-industry/6399410",
       "links": [
-        { "label": "연합뉴스", "url": "https://www.yna.co.kr/view/AKR20261226047400002" },
-        { "label": "파이낸셜뉴스(연합 전재)", "url": "https://www.fnnews.com/news/202612270633508911" }
+        { "label": "뉴스1", "url": "https://www.news1.kr/industry/general-industry/6399410" },
+        { "label": "동아일보", "url": "https://www.donga.com/news/Economy/article/all/20261227/135271602/1" },
+        { "label": "서울경제(영문)", "url": "https://en.sedaily.com/business/2026/12/28/samsung-sk-hynix-clash-over-who-mass-produced-hbm4e-first" },
+        { "label": "머니투데이", "url": "https://www.mt.co.kr/industry/2026/12/27/2026122713120697733" }
       ]
     },
     {
       "id": 4,
-      "category": "경제전망·금리",
-      "title": "내년 성장 3.7%·한미 금리 더 오른다…환율 1,300원대",
-      "summary": "기관장 6명 성장률 3.4~4.0%. 기준금리 3.5~4.0%·미국 4.50~4.75%, 환율 1,325~1,330원.",
-      "comment": "반도체 호황 내년까지 한목소리…2028년 조정·고금리 내수 우려.",
-      "source": "연합뉴스·한국은행·연준",
-      "link": "https://www.yna.co.kr/view/AKR20261226045300002",
+      "category": "증시·수급",
+      "title": "오늘 양도세 최종 매도·배당 마지막 매수…29일 배당락",
+      "summary": "코스피 5,246.43 마감. 28일 양도세 회피 매도와 삼성전자 결산배당 매수가 겹치고, 29일 배당락.",
+      "comment": "삼성전자 배당수익률 3.2%·코스피200 배당락 1.24% 추정…연초 방향은 외국인 복귀에 달렸다.",
+      "source": "한국경제TV·머니투데이·중앙일보",
+      "link": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612280002",
       "links": [
-        { "label": "연합뉴스 ① 성장률", "url": "https://www.yna.co.kr/view/AKR20261226045300002" },
-        { "label": "연합뉴스 ④ 금리·환율", "url": "https://www.yna.co.kr/view/AKR20261226045500002" },
-        { "label": "연합뉴스 ⑤ 설문 표", "url": "https://news.nate.com/view/20261227n00841" },
-        { "label": "파이낸셜뉴스(연합 전재)", "url": "https://www.fnnews.com/news/202612270547460458" }
+        { "label": "한국경제TV", "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612280002" },
+        { "label": "머니투데이", "url": "https://www.mt.co.kr/stock/2026/12/28/2026122719432763603" },
+        { "label": "중앙일보", "url": "https://www.joongang.co.kr/article/25491137" },
+        { "label": "뉴스1", "url": "https://www.news1.kr/finance/general-stock/6398537" }
       ]
     },
     {
       "id": 5,
-      "category": "AI·정책",
-      "title": "李 \"AI는 필수생존도구…주권 AI 반드시 필요\"",
-      "summary": "모두아이 강조. \"목숨줄을 타국 민간업체에 의존할 수 없다\"…외국 무료 AI 차단·유료화 우려.",
-      "comment": "'모두의 AI' 출시 앞두고 명분 강화…외산 의존·비용 논쟁 주목.",
-      "source": "뉴시스·중앙일보·연합뉴스TV",
-      "link": "https://www.newsis.com/view/NISX20261226_0003924248",
+      "category": "IT·보안",
+      "title": "네이버클라우드 공공 200곳·삼성 협력사 잇단 해킹",
+      "summary": "공공 NKS 침해로 200여곳 관리계정 영향, 이메일·전화 일부 유출. 삼성 DS 협력사 뚫려 1,600여건 유출.",
+      "comment": "협력사·클라우드 경유 공급망 공격 잇따라…올해 유출 신고 1,508건, 해킹이 71%.",
+      "source": "연합뉴스·한겨레·이데일리",
+      "link": "https://www.yna.co.kr/view/AKR20261227029200017",
       "links": [
-        { "label": "뉴시스", "url": "https://www.newsis.com/view/NISX20261226_0003924248" },
-        { "label": "중앙일보", "url": "https://www.joongang.co.kr/article/25490958" },
-        { "label": "연합뉴스TV", "url": "https://www.yna.co.kr/view/MYH20261226009300038" },
-        { "label": "뉴스1", "url": "https://www.news1.kr/politics/president/6398956" },
-        { "label": "YTN", "url": "https://www.ytn.co.kr/_ln/0101_202612261015019737" }
+        { "label": "연합뉴스(네이버클라우드)", "url": "https://www.yna.co.kr/view/AKR20261227029200017" },
+        { "label": "한겨레(삼성전자)", "url": "https://www.hani.co.kr/arti/economy/economy_general/1293821.html" },
+        { "label": "연합뉴스(삼성전자)", "url": "https://www.yna.co.kr/view/AKR20261227055200001" },
+        { "label": "이데일리(네이버클라우드)", "url": "https://www.edaily.co.kr/News/Read?newsId=01564566645682784" },
+        { "label": "이데일리(삼성전자)", "url": "https://www.edaily.co.kr/News/Read?newsId=01925366645682784" }
       ]
     }
   ]
