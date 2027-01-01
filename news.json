@@ -1,88 +1,84 @@
 {
-  "date": "2027-01-01",
-  "weekday": "금",
-  "label": "1월 1일(금) IT·경제 뉴스 5건",
-  "updated": "2027-01-01T08:00:00+09:00",
-  "source_briefing": "briefing-2027-01-01.md",
+  "date": "2027-01-02",
+  "weekday": "토",
+  "label": "1월 2일(토) IT·경제 뉴스 5건",
+  "updated": "2027-01-02T08:00:00+09:00",
+  "source_briefing": "briefing-2027-01-02.md",
   "items": [
     {
       "id": 1,
-      "category": "글로벌 증시",
-      "title": "뉴욕증시 나흘째 하락…유가 6%·10년물 5.2% 급등",
-      "summary": "다우 -0.88% 49,520.78·나스닥 -0.96%. 이란 재공습 검토 보도에 WTI 5.9%↑, 10년물 5.21%, 1월 인상 확률 87%.",
-      "comment": "이란 공습설·구리 관세로 유가와 금리가 뛰었어요. 연간 S&P는 +6.1%, 1/4 국내 증시에 부담이에요.",
-      "source": "연합뉴스·이투데이·뉴스1",
-      "link": "https://www.yna.co.kr/view/AKR20270101011651072",
+      "category": "경제·수출",
+      "title": "수출 1조 1,931억 달러 역대 최대…세계 4위 전망",
+      "summary": "2026년 수출 +68.2%·무역흑자 4,048억 달러 역대 최대. 반도체 5,342억 달러(+208%), 12월 수출 1,413억 달러.",
+      "comment": "반도체가 수출 절반 가까이를 이끌었어요. AI 투자가 꺾이면 흔들릴 수 있어 1/4 첫 거래가 관전점이에요.",
+      "source": "산업통상부·연합뉴스·정책브리핑",
+      "link": "https://www.yna.co.kr/view/AKR20270101032500003",
       "links": [
-        { "label": "연합뉴스(종합)", "url": "https://www.yna.co.kr/view/AKR20270101011651072" },
-        { "label": "연합뉴스(속보)", "url": "https://www.yna.co.kr/view/AKR20270101011600072" },
-        { "label": "이투데이", "url": "https://www.etoday.co.kr/news/view/2667545" },
-        { "label": "뉴스1", "url": "https://www.news1.kr/world/international-economy/6405128" },
-        { "label": "MTN", "url": "https://news.mtn.co.kr/article/2027010106145753502" },
-        { "label": "파이낸셜뉴스", "url": "https://www.fnnews.com/news/202701010616308973" }
+        { "label": "산업통상부 보도자료", "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172611/view" },
+        { "label": "정책브리핑", "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979168" },
+        { "label": "연합뉴스", "url": "https://www.yna.co.kr/view/AKR20270101032500003" },
+        { "label": "연합뉴스(2보)", "url": "https://www.yna.co.kr/view/AKR20270101023951003" },
+        { "label": "뉴스1", "url": "https://www.news1.kr/economy/trend/6405192" }
       ]
     },
     {
       "id": 2,
-      "category": "국내·정책",
-      "title": "2027년 새해 달라지는 제도 350건…월세공제 1,400만",
-      "summary": "최저임금 1만 700원·국민연금 10%·프리랜서 원천징수 2.2%. 혼인지원금 100만원, 종부세 기준 14억.",
-      "comment": "월세 세액공제 한도가 1,000만→1,400만 원으로 늘어요. 총급여 8,000만 원 이하면 해당돼요.",
-      "source": "재정경제부·정책브리핑·뉴스핌",
-      "link": "https://www.korea.kr/news/policyNewsView.do?newsId=148979056",
+      "category": "통상·자동차",
+      "title": "트럼프 \"美 공장 늘리면 車관세 10%\"…한국산 15%→10%",
+      "summary": "미국 공장 신·증설 기업에 생산 증가분만큼 10% 우대 관세. 캐나다산 승용차는 25%→35%로 올려.",
+      "comment": "현대차 조지아 증설이 인정되면 관세를 5%p 덜어요. 2027년 말 착공·미국산 부품 확대가 조건이에요.",
+      "source": "연합뉴스·VOA·한국경제",
+      "link": "https://www.yna.co.kr/view/AKR20270101067500009",
       "links": [
-        { "label": "재정경제부 보도자료", "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796205" },
-        { "label": "정책브리핑", "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979056" },
-        { "label": "뉴스핌", "url": "https://newspim.com/news/view/20261230001223" },
-        { "label": "뉴스에디션", "url": "https://newsedition.kr/news/view.php?no=1146" },
-        { "label": "머니투데이", "url": "https://www.mt.co.kr/hotissue/4872" }
+        { "label": "연합뉴스", "url": "https://www.yna.co.kr/view/AKR20270101067500009" },
+        { "label": "VOA", "url": "https://www.voakorea.com/a/8242691.html" },
+        { "label": "한국경제", "url": "https://www.hankyung.com/article/2027010152321" },
+        { "label": "머니투데이", "url": "https://www.mt.co.kr/world/2027/01/01/2027010123492533328" }
       ]
     },
     {
       "id": 3,
-      "category": "경제·생활",
-      "title": "오늘 0시부터 휘발유 최고가 해제…L당 20원↓ 기대",
-      "summary": "10개월 만에 해제, 수출제한도 풀려. 경유 1,713원·등유 1,320원은 동결. 주유소 반영 2~3주.",
-      "comment": "국제 휘발유값이 내려 상한 둘 이유가 없어졌어요. 당장보다 1월 중순부터 조금씩 싸져요.",
-      "source": "산업통상부·연합뉴스·한국경제",
-      "link": "https://www.yna.co.kr/view/AKR20261231135451003",
+      "category": "IT·보안",
+      "title": "AI 해킹 공포…美 5개 주 비상사태·캐나다 현금 인출",
+      "summary": "버지니아 등 5개 주가 사이버 비상사태, 40개 주 실업수당 피해. 캐나다 지폐 유통액 4.3조원↑.",
+      "comment": "AI가 해킹 비용을 낮춰 공공·금융이 멈출 수 있어요. 2단계 인증과 의심 연락 주의가 기본이에요.",
+      "source": "연합뉴스·이투데이·SBS",
+      "link": "https://www.yna.co.kr/view/AKR20270102003100071",
       "links": [
-        { "label": "산업통상부 참고자료", "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172610/view" },
-        { "label": "연합뉴스", "url": "https://www.yna.co.kr/view/AKR20261231135451003" },
-        { "label": "한국경제", "url": "https://www.hankyung.com/article/2026123142161" },
-        { "label": "MTN", "url": "https://news.mtn.co.kr/article/2026123115315966153" },
-        { "label": "MBC 뉴스투데이", "url": "https://imnews.imbc.com/replay/2027/nwtoday/article/10004582_37012.html" }
+        { "label": "연합뉴스(미국)", "url": "https://www.yna.co.kr/view/AKR20270102003100071" },
+        { "label": "연합뉴스(캐나다)", "url": "https://www.yna.co.kr/view/AKR20270102003400072" },
+        { "label": "이투데이", "url": "https://www.etoday.co.kr/news/view/2667594" },
+        { "label": "SBS", "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919867" }
       ]
     },
     {
       "id": 4,
-      "category": "반도체·통상",
-      "title": "삼성·SK 中 공장 허가 해 넘겨…오늘부터 건별 승인",
-      "summary": "2027년분 연내 미승인. 오늘 수출통제현대화법 발효, 기존 공장 예외. 낸드 공정 전환이 변수.",
-      "comment": "중국 공장이 메모리 생산 30~45%를 맡아요. 당장은 돌지만 부품 반입·공정 전환이 늦어져요.",
-      "source": "연합뉴스·한겨레·머니투데이",
-      "link": "https://www.yna.co.kr/view/AKR20261231123500003",
+      "category": "국내·IT보안",
+      "title": "서울대 구글 메일 해킹…1,974명 정보 23개월 노출",
+      "summary": "메일 유지보수 업체 침해로 이름·이메일·소속 유출. 자유전공학부 1,974명 학적정보는 깃허브에 2년 공개.",
+      "comment": "연세대·경희대도 뚫려 교육부가 긴급 권고를 냈어요. 교수·학회·금융기관 사칭 메일과 2단계 인증 확인.",
+      "source": "연합뉴스·한국경제·뉴스1",
+      "link": "https://www.yna.co.kr/view/AKR20270101035351004",
       "links": [
-        { "label": "연합뉴스", "url": "https://www.yna.co.kr/view/AKR20261231123500003" },
-        { "label": "한겨레", "url": "https://www.hani.co.kr/arti/economy/marketing/1294507.html" },
-        { "label": "머니투데이", "url": "https://www.mt.co.kr/industry/2026/12/31/2026123118030774978" },
-        { "label": "동아일보", "url": "https://www.donga.com/news/Economy/article/all/20261231/135300094/2" }
+        { "label": "연합뉴스(종합)", "url": "https://www.yna.co.kr/view/AKR20270101035351004" },
+        { "label": "연합뉴스", "url": "https://www.yna.co.kr/view/AKR20270101035300004" },
+        { "label": "한국경제", "url": "https://www.hankyung.com/article/2027010153347" },
+        { "label": "뉴스1", "url": "https://www.news1.kr/society/incident-accident/6405437" }
       ]
     },
     {
       "id": 5,
-      "category": "IT·보안",
-      "title": "연말 잇단 해킹…KFC·hy 임직원, 볼보 고객 정보 유출",
-      "summary": "KFC 급여·계좌번호, hy 약 2.4만 명 정보 유출. 볼보 딜러시스템도 뚫려. 앤트로픽은 공격 차단.",
-      "comment": "회사·딜러 사칭 문자와 전화 조심하세요. 계좌·인증번호를 묻는 연락엔 응하지 마세요.",
-      "source": "연합뉴스·머니투데이·서울신문",
-      "link": "https://www.yna.co.kr/view/AKR20261231146551030",
+      "category": "사회",
+      "title": "서울역 KTX 선로 진입자 충돌…승객 800명 1시간 대기",
+      "summary": "1일 밤 부산발 KTX가 선로의 20대 남성과 충돌, 중상. 고양 행신동은 온수관 파열로 1,600세대 난방 중단.",
+      "comment": "한파 속 새해 첫날 사고가 겹쳤어요. 서울 아침 -10°C, 내일 오후부터 수도권에도 눈이 와요.",
+      "source": "연합뉴스·뉴스1·경기일보",
+      "link": "https://www.yna.co.kr/view/AKR20270101070151004",
       "links": [
-        { "label": "연합뉴스(KFC·hy)", "url": "https://www.yna.co.kr/view/AKR20261231146551030" },
-        { "label": "머니투데이(볼보)", "url": "https://www.mt.co.kr/industry/2026/12/31/2026123119480969084" },
-        { "label": "서울신문(앤트로픽)", "url": "https://www.seoul.co.kr/news/economy/industry/2027/01/01/20270101030002" },
-        { "label": "파이낸셜뉴스(KFC)", "url": "https://www.fnnews.com/news/202612311702164331" },
-        { "label": "포쓰저널(볼보)", "url": "https://www.4th.kr/news/articleView.html?idxno=2125350" }
+        { "label": "연합뉴스(KTX)", "url": "https://www.yna.co.kr/view/AKR20270101070151004" },
+        { "label": "뉴스1(KTX)", "url": "https://www.news1.kr/society/incident-accident/6405473" },
+        { "label": "경기일보(온수관)", "url": "https://www.kyeonggi.com/article/20270101580096" },
+        { "label": "YTN(KTX)", "url": "https://www.ytn.co.kr/_ln/0103_202701020047313249" }
       ]
     }
   ]
